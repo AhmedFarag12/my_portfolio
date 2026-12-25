@@ -1,29 +1,24 @@
-import React from 'react';
-import About from './components/About';
-import BackToTop from './components/BackToTop';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import Home from './components/Home';
-import Navbar from './components/Navbar';
-import ScrollProgress from './components/ScrollProgress';
-import Skills from './components/Skills';
-import Work from './components/Work';
+import React from 'react'
+import Contact from './components/Contact'
+import Experience from './components/Experience'
+import Footer from './components/Footer'
+import Home from './components/Home'
+import Navbar from './components/Navbar'
+import Skills from './components/Skills'
+import Work from './components/Work'
 
-function App() {
+const App = () => (
+  <>
+    <Navbar />
+    <main>
+      <Home />
+      <Work />
+      <Experience />
+      <Skills />
+      <Contact />
+    </main>
+    <Footer />
+  </>
+)
 
-  return (
-    <>
-        <ScrollProgress />
-        <Navbar />
-        <Home />
-        <About />
-        <Skills />
-        <Work />
-        <Contact />
-        <Footer />
-        <BackToTop />
-    </>
-  );
-}
-
-export default App;
+export default App

@@ -2,216 +2,128 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 @layer base {
+  :root {
+    color-scheme: light;
+    --paper: 255 255 255;
+    --ink: 23 24 28;
+    --ink-soft: 80 83 92;
+    --platform: 238 240 243;
+    --rule: 201 203 210;
+    --terminus: 23 103 194;
+    --laravel: 211 34 42;
+    --nest: 23 103 194;
+    --devops: 24 122 65;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --paper: 20 22 26;
+    --ink: 236 238 242;
+    --ink-soft: 169 174 185;
+    --platform: 29 32 38;
+    --rule: 58 62 71;
+    --terminus: 20 61 115;
+    --laravel: 255 95 98;
+    --nest: 84 152 255;
+    --devops: 58 186 112;
+  }
   html {
     scroll-behavior: smooth;
-    /* Guards against a stray sideways scroll from the full-bleed fixed bars.
-       `clip` avoids creating a scroll container; `hidden` is the older fallback. */
-    overflow-x: hidden;
-    overflow-x: clip;
+    scroll-padding-top: 96px;
   }
-
   body {
-    @apply font-sans text-slatey bg-navy antialiased;
+    @apply bg-paper font-sans text-[17px] leading-relaxed text-ink antialiased;
   }
-
-  /* Sections sit below the fixed navbar when jumped to via anchor */
-  section[id] {
-    scroll-margin-top: 90px;
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold leading-[1.08] tracking-tight;
+    text-wrap: balance;
   }
-
-  /* Custom scrollbar */
-  ::-webkit-scrollbar {
-    width: 10px;
+  :focus-visible {
+    outline: 3px solid rgb(var(--nest));
+    outline-offset: 4px;
   }
-  ::-webkit-scrollbar-track {
-    background: #0a192f;
+  .on-dark :focus-visible {
+    outline-color: #fff;
   }
-  ::-webkit-scrollbar-thumb {
-    background: #1d2d50;
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #38bdf8;
-  }
-
-  ::selection {
-    background: rgba(56, 189, 248, 0.3);
-    color: #ccd6f6;
+  .on-dark .panel :focus-visible {
+    outline-color: rgb(var(--nest));
   }
 }
 
 @layer components {
-  /* Reusable section heading: "01. About" style number + underline */
-  .section-heading {
-    @apply flex items-center text-2xl sm:text-3xl font-bold text-slatey-light mb-8;
+  .wrap {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
-  .section-heading::after {
-    content: "";
-    @apply block h-px bg-navy-lighter flex-1 ml-4;
+  .section-title {
+    @apply text-4xl sm:text-5xl;
   }
-  .section-num {
-    @apply font-mono text-accent text-lg sm:text-xl font-medium mr-3;
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 border-2 border-ink px-5 py-2 font-semibold transition-colors duration-150;
   }
-
-  /* Gradient text accent */
-  .gradient-text {
-    @apply bg-gradient-to-r from-accent via-sky-400 to-cyan-300 bg-clip-text text-transparent;
+  .btn-solid {
+    @apply btn bg-ink text-paper hover:border-nest hover:bg-nest;
   }
-
-  /* Glass card */
-  .glass {
-    @apply bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl;
+  .btn-line {
+    @apply btn hover:bg-ink hover:text-paper;
   }
-
-  /* Cursor-tracked 3D tilt. The hook writes --rx / --ry / --s. */
-  .tilt {
-    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
-      scale(var(--s, 1));
-    transform-style: preserve-3d;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s,
-      box-shadow 0.3s;
-    will-change: transform;
+  .text-link {
+    @apply inline-flex items-center gap-1.5 py-1 font-semibold underline decoration-2 underline-offset-4 hover:decoration-[4px];
+  }
+  .field {
+    @apply mt-1 w-full border-2 border-ink bg-paper px-3 py-2.5 text-ink;
   }
 
-  /* Soft highlight that follows the cursor across a card (--mx / --my).
-     Only the pseudo-element opts out of hit-testing — putting pointer-events
-     on .glare itself would disable hover on any card that carries the class. */
-  .glare::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      220px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(56, 189, 248, 0.16),
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 0.35s ease;
+  /* Metro map */
+  .metro text {
+    @apply fill-ink font-semibold;
   }
-  /* Two cases: the glare sits on a child of the hovered card (Work), or the
-     hovered card carries the class itself (Skills). */
-  .group:hover .glare::after,
-  .glare:hover::after {
-    opacity: 1;
+  .metro .dim {
+    opacity: 0.18;
   }
-
-  /* Faint blueprint grid behind the hero */
-  .grid-bg {
-    background-image: linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(circle at 30% 30%, black, transparent 70%);
-    -webkit-mask-image: radial-gradient(circle at 30% 30%, black, transparent 70%);
+  .metro .fades {
+    transition: opacity 0.25s ease;
+  }
+  .metro .stop {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .metro .stop rect {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.2s ease;
+  }
+  .metro a:hover .stop rect,
+  .metro a:focus-visible .stop rect {
+    transform: scale(1.3);
+  }
+  .metro a:hover text {
+    text-decoration: underline;
   }
 
-  /* Cursor spotlight on the hero (--spot-x / --spot-y set on mousemove) */
-  .spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      420px circle at var(--spot-x, -999px) var(--spot-y, -999px),
-      rgba(56, 189, 248, 0.09),
-      transparent 70%
-    );
-    transition: opacity 0.3s ease;
-  }
-
-  /* Tailwind 3.2 has no line-clamp utility yet */
-  .clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* Nav item with an underline that grows from the centre */
-  .nav-link {
-    @apply relative cursor-pointer px-4 py-2 text-sm text-slatey transition-colors duration-200 hover:text-accent;
-  }
-  .nav-link::after {
-    content: "";
-    @apply absolute left-4 right-4 bottom-1 h-px origin-center scale-x-0 bg-accent transition-transform duration-300;
-  }
-  .nav-link:hover::after,
-  .nav-link.is-active::after {
-    @apply scale-x-100;
-  }
-
-  /* Buttons */
-  .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg bg-accent/10 border border-accent px-6 py-3 font-medium text-accent transition-all duration-300 hover:bg-accent/20 hover:shadow-glow hover:-translate-y-0.5;
-  }
-  .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-lg border border-slatey-dark/60 px-6 py-3 font-medium text-slatey-light transition-all duration-300 hover:border-accent hover:text-accent hover:-translate-y-0.5;
+  /* The train rides the line at mid-screen while the page scrolls under it */
+  .rail-train {
+    @apply sticky -ml-[5px] h-[64px] w-6 rounded-lg bg-ink;
+    top: 50vh;
+    background-image: linear-gradient(rgb(var(--paper)) 0 0),
+      linear-gradient(rgb(var(--paper)) 0 0);
+    background-size: 12px 9px;
+    background-position: center 9px, center 46px;
+    background-repeat: no-repeat;
   }
 }
 
-/* Project card background image holder */
-.content-div {
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  height: 260px;
+/* Off by default for visitors whose system asks for less motion; the button
+   under the map turns it on. */
+[data-motion="off"] {
+  scroll-behavior: auto;
 }
-
-/* Scroll-reveal: hidden until .is-visible is added by IntersectionObserver */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+[data-motion="off"] *,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  transition: none !important;
 }
-.reveal[data-dir="left"] {
-  transform: translateX(-32px);
-}
-.reveal[data-dir="right"] {
-  transform: translateX(32px);
-}
-.reveal[data-dir="zoom"] {
-  transform: scale(0.94);
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Infinite marquee — the track holds the list twice, so -50% loops seamlessly */
-.marquee-wrap:hover .marquee,
-.marquee-wrap:focus-within .marquee {
-  animation-play-state: paused;
-}
-
-/* Respect users who ask for less motion: show everything, skip the movement */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-  .marquee {
-    animation: none;
-  }
-  .tilt {
-    transform: none;
-  }
-  .spotlight::before,
-  .glare::after {
-    display: none;
-  }
+[data-motion="off"] .rail-train {
+  display: none;
 }
