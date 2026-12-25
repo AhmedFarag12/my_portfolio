@@ -30,12 +30,12 @@ export const jobs = [
 
 export const skills = [
   { group: 'DevOps and cloud', items: ['Docker', 'Kubernetes', 'AWS (EC2, VPC, S3, IAM)', 'Terraform', 'Ansible', 'Jenkins', 'GitHub Actions', 'Nginx', 'Linux (Ubuntu)'] },
-  { group: 'Servers and monitoring', items: ['Prometheus', 'Grafana', 'Dokploy', 'Apache', 'cPanel'] },
+  { group: 'Servers and monitoring', items: ['Prometheus', 'Grafana', 'Dokploy', 'Vercel', 'Apache', 'cPanel'] },
   { group: 'Back-end', items: ['Laravel', 'Node.js', 'NestJS', 'Express.js', 'FastAPI', 'REST APIs', 'Swagger', 'WebSockets', 'Queue workers', 'Cron jobs'] },
   { group: 'Languages', items: ['PHP', 'JavaScript', 'Python', 'Bash'] },
   { group: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'Redis'] },
   { group: 'Architecture', items: ['MVC', 'Repository and Service patterns', 'Clean Architecture', 'RBAC'] },
-  { group: 'Integrations', items: ['Payment gateways', 'Twilio', 'Firebase', 'RabbitMQ', 'FFmpeg', 'Bunny.net'] },
+  { group: 'Integrations', items: ['Payment gateways', 'Twilio', 'Firebase', 'RabbitMQ', 'Hikvision live cameras', 'FFmpeg', 'Bunny.net'] },
   { group: 'Front-end', items: ['React.js', 'Vue.js', 'Livewire', 'Tailwind CSS'] },
   { group: 'Tools', items: ['Git', 'GitHub', 'Docker Compose', 'Postman', 'pytest'] },
 ]
